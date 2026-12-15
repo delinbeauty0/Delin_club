@@ -81,9 +81,16 @@ function printCard(p){
  let card=document.createElement('div');card.style.cssText='position:relative;width:88vw;min-width:0;max-width:360px;aspect-ratio:1536/1024;overflow:hidden;border-radius:10px;box-shadow:0 4px 16px #6c294522;background:#f4dce8;margin:auto;flex-shrink:0';
  let img=document.createElement('img');img.src='https://delinbeauty0.github.io/Delin_club/delin-membership-card.jpg?v=1';img.alt='کارت عضویت دلین';img.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:fill';
  img.onerror=function(){this.alt='تصویر کارت بارگذاری نشد';this.style.display='none';alert('تصویر کارت پیدا نشد؛ نام فایل را در مخزن بررسی کنید.')};
- let nm=document.createElement('div');nm.textContent=m.name;nm.style.cssText='position:absolute;right:15%;top:56%;width:28%;height:6%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;color:#512033;font-weight:bold;text-shadow:0 0 2px #fff;font-size:clamp(9px,2.5vw,12px);line-height:1.5;z-index:2';
- let no=document.createElement('div');no.textContent=p;no.dir='ltr';no.style.cssText='position:absolute;right:29%;top:65%;width:18%;height:6%;white-space:nowrap;overflow:hidden;text-align:center;color:#512033;font-weight:bold;text-shadow:0 0 2px #fff;font-size:clamp(8px,2.2vw,11px);line-height:1.5;direction:ltr;z-index:2';
- card.append(img,nm,no);
+ let info=document.createElement('div');info.style.cssText='position:absolute;left:54.5%;top:55%;width:41%;height:17%;padding:2px 5px;display:flex;flex-direction:column;justify-content:space-around;gap:2px;box-sizing:border-box;border-radius:8px;background:rgba(255,231,240,.97);z-index:3;color:#512033;font-weight:bold;font-size:clamp(8px,2.25vw,11px);text-shadow:0 0 1px #fff;overflow:hidden';
+ let nameRow=document.createElement('div');nameRow.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:4px;white-space:nowrap;line-height:1.5';
+ let nameLabel=document.createElement('span');nameLabel.textContent='نام:';
+ let nm=document.createElement('span');nm.textContent=m.name;nm.style.cssText='flex:1;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis';
+ nameRow.append(nameLabel,nm);
+ let phoneRow=document.createElement('div');phoneRow.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:4px;white-space:nowrap;line-height:1.5';
+ let phoneLabel=document.createElement('span');phoneLabel.textContent='شماره تماس:';
+ let no=document.createElement('span');no.textContent=p;no.dir='ltr';no.style.cssText='flex:1;min-width:0;text-align:center;direction:ltr;overflow:hidden;font-size:.92em';
+ phoneRow.append(phoneLabel,no);
+ info.append(nameRow,phoneRow);card.append(img,info);
  let close=document.createElement('button');close.textContent='بستن';close.style.cssText='margin-top:18px;border:0;border-radius:10px;background:#a72d66;color:white;padding:12px 32px;font-size:16px';
  close.onclick=function(){overlay.remove()};
  overlay.append(card,close);document.body.appendChild(overlay)
