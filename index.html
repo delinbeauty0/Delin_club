@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>باشگاه مشتریان دلین</title>
+<style>
+:root{--pink:#c65d82;--rose:#f9e8ef;--ink:#392b32;--muted:#806d76;--gold:#b58a4a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff8fb,#f7edf1);font-family:Tahoma,Arial,sans-serif;color:var(--ink);min-height:100vh}
+header{padding:30px 18px 22px;text-align:center;background:#fff9fc;border-bottom:1px solid #f0dce5}
+.brand{font-size:13px;color:var(--gold);letter-spacing:2px}.logo{font-size:32px;font-weight:bold;color:var(--pink);margin:8px}.sub{color:var(--muted);font-size:13px}
+main{max-width:760px;margin:24px auto;padding:0 15px}.tabs{display:flex;gap:8px;margin-bottom:16px}.tabs button{flex:1}
+button{border:0;border-radius:12px;padding:13px 16px;background:var(--pink);color:white;font:inherit;cursor:pointer}
+button.secondary{background:white;color:var(--pink);border:1px solid #edcbd8}button:active{transform:scale(.99)}
+.card{background:#fff;border:1px solid #f1dce5;border-radius:20px;padding:22px;margin:14px 0;box-shadow:0 8px 26px #8e496012}
+h2{font-size:19px;margin:0 0 16px}label{display:block;font-size:13px;margin:13px 0 7px;color:var(--muted)}
+input{width:100%;padding:13px;border:1px solid #ead5df;border-radius:11px;font:inherit;background:#fffdfE;outline:none}input:focus{border-color:var(--pink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}.hidden{display:none!important}
+.notice{font-size:12px;color:var(--muted);line-height:1.9}.result{background:var(--rose);border-radius:15px;padding:18px;text-align:center;margin-top:16px}.points{font-size:36px;color:var(--pink);font-weight:bold}.row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #f2e5eb;font-size:13px}.danger{background:#fff0f2;color:#a33;border:1px solid #f2cbd3}
+footer{text-align:center;color:#a18d96;font-size:11px;padding:22px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.card{padding:17px}.logo{font-size:28px}}
+</style></head>
+<body>
+<header><div class="brand">DELIN BEAUTY</div><div class="logo">باشگاه مشتریان دلین</div><div class="sub">خرید بیشتر، امتیاز بیشتر، هدیه‌های جذاب‌تر</div></header>
+<main>
+<div class="tabs"><button id="customerTab" onclick="show('customer')">پنل مشتریان</button><button class="secondary" id="sellerTab" onclick="show('seller')">ورود فروشنده</button></div>
+<section id="customer">
+<div class="card"><h2>مشاهده امتیازهای من</h2><label>شماره موبایل</label><input id="lookupPhone" inputmode="numeric" placeholder="مثلاً 09123456789" maxlength="11"><button style="width:100%;margin-top:14px" onclick="lookup()">مشاهده امتیاز</button><div id="customerResult"></div></div>
+<div class="card"><h2>عضویت در باشگاه دلین</h2><div class="grid"><div><label>نام و نام خانوادگی</label><input id="newName" placeholder="نام شما"></div><div><label>شماره موبایل</label><input id="newPhone" inputmode="numeric" maxlength="11" placeholder="09xxxxxxxxx"></div><button class="full" onclick="register()">ثبت عضویت</button></div><p class="notice">با عضویت، شماره موبایل شما برای ثبت و مشاهده امتیازهای باشگاه استفاده می‌شود.</p></div>
+</section>
+<section id="seller" class="hidden">
+<div class="card" id="loginBox"><h2>ورود فروشنده</h2><label>رمز ورود</label><input id="pin" type="password" inputmode="numeric" placeholder="رمز فروشنده"><button style="width:100%;margin-top:14px" onclick="login()">ورود به پنل</button><p class="notice">رمز اولیه پنل: 1234 — پس از ورود آن را تغییر دهید.</p></div>
+<div class="hidden" id="sellerPanel">
+<div class="card"><h2>ثبت خرید و افزودن امتیاز</h2><label>شماره موبایل مشتری</label><input id="salePhone" inputmode="numeric" maxlength="11" placeholder="09xxxxxxxxx"><label>مبلغ خرید (تومان)</label><input id="saleAmount" inputmode="numeric" placeholder="مثلاً 850000"><p class="notice">هر ۱۰۰٬۰۰۰ تومان خرید = ۱ امتیاز. امتیاز خرید به نزدیک‌ترین عدد پایین محاسبه می‌شود.</p><button style="width:100%" onclick="addSale()">ثبت خرید و امتیاز</button><div id="saleMessage"></div></div>
+<div class="card"><h2>فهرست اعضا</h2><div id="members"></div></div>
+<div class="card"><h2>تنظیمات پنل</h2><label>تغییر رمز فروشنده</label><input id="newPin" type="password" inputmode="numeric" placeholder="رمز جدید"><button class="secondary" style="width:100%;margin-top:12px" onclick="changePin()">تغییر رمز</button><button class="danger" style="width:100%;margin-top:12px" onclick="logout()">خروج از پنل</button></div>
+</div></section>
+<div class="card notice"><b>توجه:</b> این نسخه اولیه است و اطلاعات را فقط در همین مرورگر و همین دستگاه ذخیره می‌کند؛ با پاک‌کردن داده‌های مرورگر یا استفاده از دستگاه دیگر، اطلاعات مشترک نخواهد بود. برای استفاده واقعی هم‌زمان مشتری و فروشنده، باید پایگاه داده و ورود امن آنلاین به آن متصل شود.</div>
+</main><footer>مجموعه آرایشی دلین · تجربه‌ای زیباتر برای مشتریان وفادار</footer>
+<script>
+const KEY='delinClubMembersV1';let members=JSON.parse(localStorage.getItem(KEY)||'{}');let pin=localStorage.getItem('delinSellerPin')||'1234';let logged=false;
+function save(){localStorage.setItem(KEY,JSON.stringify(members))}
+function show(which){document.getElementById('customer').classList.toggle('hidden',which!=='customer');document.getElementById('seller').classList.toggle('hidden',which!=='seller');document.getElementById('customerTab').className=which==='customer'?'':'secondary';document.getElementById('sellerTab').className=which==='seller'?'':'secondary'}
+function phoneOk(p){return /^09\d{9}$/.test(p)}
+function register(){let n=document.getElementById('newName').value.trim(),p=document.getElementById('newPhone').value.trim();if(!n||!phoneOk(p))return alert('نام و شماره موبایل معتبر را وارد کنید.');if(members[p])return alert('این شماره قبلاً عضو شده است.');members[p]={name:n,points:0,history:[]};save();alert('عضویت با موفقیت ثبت شد.');document.getElementById('newName').value='';document.getElementById('newPhone').value=''}
+function lookup(){let p=document.getElementById('lookupPhone').value.trim(),el=document.getElementById('customerResult');if(!phoneOk(p))return el.innerHTML='<p class="notice">شماره موبایل معتبر وارد کنید.</p>';let m=members[p];el.innerHTML=m?'<div class="result"><div>'+esc(m.name)+'</div><div class="points">'+m.points+'</div><div>امتیاز قابل استفاده شما</div></div>':'<p class="notice">برای این شماره عضویتی پیدا نشد. ابتدا ثبت‌نام کنید.</p>'}
+function login(){if(document.getElementById('pin').value!==pin)return alert('رمز ورود اشتباه است.');logged=true;document.getElementById('loginBox').classList.add('hidden');document.getElementById('sellerPanel').classList.remove('hidden');renderMembers()}
+function addSale(){if(!logged)return;let p=document.getElementById('salePhone').value.trim(),a=Number(document.getElementById('saleAmount').value.replace(/[^0-9]/g,''));if(!phoneOk(p)||!members[p])return alert('ابتدا مشتری را با شماره موبایل در باشگاه ثبت کنید.');if(!Number.isFinite(a)||a<100000)return alert('مبلغ خرید باید حداقل ۱۰۰٬۰۰۰ تومان باشد.');let pts=Math.floor(a/100000);members[p].points+=pts;members[p].history.unshift({amount:a,points:pts,date:new Date().toLocaleDateString('fa-IR')});save();document.getElementById('saleMessage').innerHTML='<div class="result">با موفقیت ثبت شد؛ <b>'+pts+'</b> امتیاز به '+esc(members[p].name)+' اضافه شد.</div>';document.getElementById('saleAmount').value='';renderMembers()}
+function renderMembers(){let el=document.getElementById('members'),keys=Object.keys(members);el.innerHTML=keys.length?keys.map(p=>'<div class="row"><span>'+esc(members[p].name)+'<br>'+p+'</span><b>'+members[p].points+' امتیاز</b></div>').join(''):'<p class="notice">هنوز عضوی ثبت نشده است.</p>'}
+function changePin(){let v=document.getElementById('newPin').value.trim();if(v.length<4)return alert('رمز باید حداقل ۴ رقم یا نویسه باشد.');pin=v;localStorage.setItem('delinSellerPin',pin);document.getElementById('newPin').value='';alert('رمز تغییر کرد.')}
+function logout(){logged=false;document.getElementById('sellerPanel').classList.add('hidden');document.getElementById('loginBox').classList.remove('hidden');document.getElementById('pin').value=''}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script></body></html>
