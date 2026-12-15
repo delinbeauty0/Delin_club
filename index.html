@@ -47,7 +47,8 @@ footer{text-align:center;color:#a18d96;font-size:11px;padding:22px}
 <div class="card"><h2>فهرست اعضا</h2><div id="members"></div></div>
 <div class="card"><h2>تنظیمات پنل</h2><label>تغییر رمز فروشنده</label><input id="newPin" type="password" inputmode="numeric" placeholder="رمز جدید"><button class="secondary" style="width:100%;margin-top:12px" onclick="changePin()">تغییر رمز</button><button class="danger" style="width:100%;margin-top:12px" onclick="logout()">خروج از پنل</button></div>
 </div></section>
-<div class="card notice"><b>توجه:</b> این نسخه اولیه است و اطلاعات را فقط در همین مرورگر و همین دستگاه ذخیره می‌کند؛ با پاک‌کردن داده‌های مرورگر یا استفاده از دستگاه دیگر، اطلاعات مشترک نخواهد بود. برای استفاده واقعی هم‌زمان مشتری و فروشنده، باید پایگاه داده و ورود امن آنلاین به آن متصل شود.</div>
+
+
 </main><footer>مجموعه آرایشی دلین · تجربه‌ای زیباتر برای مشتریان وفادار</footer>
 <script>
 const KEY='delinClubMembersV1';let members=JSON.parse(localStorage.getItem(KEY)||'{}');const REQUEST_KEY='delinCardRequestsV1';let cardRequests=JSON.parse(localStorage.getItem(REQUEST_KEY)||'[]');let pin=localStorage.getItem('delinSellerPin')||'1234';let logged=false;
