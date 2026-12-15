@@ -83,7 +83,7 @@ function printCard(p){
  img.onerror=function(){this.alt='تصویر کارت بارگذاری نشد';this.style.display='none';alert('تصویر کارت پیدا نشد؛ نام فایل را در مخزن بررسی کنید.')};
  let data=document.createElement('div');data.style.cssText='position:absolute;right:7%;top:58%;width:39%;height:15%;display:flex;flex-direction:column;justify-content:space-around;text-align:right;color:#512033;font-weight:bold;text-shadow:0 0 2px #fff;font-size:clamp(13px,3.2vw,22px);z-index:2;overflow:hidden';
  let nm=document.createElement('div');nm.textContent=m.name;nm.style.cssText='white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
- let no=document.createElement('div');no.textContent=m.cardNo;no.dir='ltr';no.style.cssText='font-size:clamp(11px,2.7vw,19px);text-align:right';
+ let no=document.createElement('div');no.textContent=p;no.dir='ltr';no.style.cssText='font-size:clamp(11px,2.7vw,19px);text-align:right';
  data.append(nm,no);card.append(img,data);
  let close=document.createElement('button');close.textContent='بستن';close.style.cssText='margin-top:18px;border:0;border-radius:10px;background:#a72d66;color:white;padding:12px 32px;font-size:16px';
  close.onclick=function(){overlay.remove()};
