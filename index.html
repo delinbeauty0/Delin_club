@@ -24,18 +24,20 @@ footer{text-align:center;color:#a18d96;font-size:11px;padding:22px}
 <main>
 <div class="tabs"><button id="customerTab" onclick="show('customer')">پنل مشتریان</button><button class="secondary" id="sellerTab" onclick="show('seller')">ورود فروشنده</button></div>
 <section id="customer">
-<div class="card"><h2>خدمات باشگاه مشتریان</h2><div class="option-menu">
-<button class="option secondary" onclick="goTo('registerCard')"><span>✦</span> ثبت‌نام عضویت</button>
-<button class="option secondary" onclick="goTo('pointsCard')"><span>★</span> مشاهده امتیاز</button>
-<button class="option secondary" onclick="goTo('physicalCard')"><span>▣</span> درخواست کارت فیزیکی</button>
-<button class="option secondary" onclick="goTo('rewardsCard')"><span>🎁</span> جوایز و تخفیف‌ها</button>
-<button class="option secondary full" onclick="goTo('rulesCard')"><span>ⓘ</span> قوانین باشگاه</button>
+<div class="card" id="menuCard"><h2>خدمات باشگاه مشتریان</h2><div class="option-menu">
+<button class="option secondary" onclick="goTo('registerCard')">ثبت‌نام عضویت</button>
+<button class="option secondary" onclick="goTo('pointsCard')">مشاهده امتیاز</button>
+<button class="option secondary" onclick="goTo('physicalCard')">درخواست کارت فیزیکی</button>
+<button class="option secondary" onclick="goTo('rewardsCard')">جوایز و تخفیف‌ها</button>
+<button class="option secondary" onclick="goTo('rulesCard')">قوانین باشگاه</button>
+<button class="option secondary" onclick="goTo('festivalCard')">جشنواره</button>
 </div></div>
-<div class="card" id="physicalCard"><h2>درخواست کارت فیزیکی عضویت</h2><label>شماره موبایل عضو</label><input id="cardPhone" inputmode="numeric" placeholder="09xxxxxxxxx" maxlength="11"><button style="width:100%;margin-top:14px" onclick="requestPhysicalCard()">درخواست صدور کارت عضویت</button><p class="notice">درخواست شما برای مدیریت باشگاه دلین ثبت می‌شود. پس از بررسی و تأیید مدیریت، پیامک اطلاع‌رسانی به شماره ثبت‌شده ارسال خواهد شد.</p><div id="cardRequestMessage"></div></div>
-<div class="card" id="pointsCard"><h2>مشاهده امتیازهای من</h2><label>شماره موبایل</label><input id="lookupPhone" inputmode="numeric" placeholder="مثلاً 09123456789" maxlength="11"><button style="width:100%;margin-top:14px" onclick="lookup()">مشاهده امتیاز</button><div id="customerResult"></div></div>
-<div class="card" id="registerCard"><h2>عضویت در باشگاه دلین</h2><div class="grid"><div><label>نام و نام خانوادگی</label><input id="newName" placeholder="نام شما"></div><div><label>شماره موبایل</label><input id="newPhone" inputmode="numeric" maxlength="11" placeholder="09xxxxxxxxx"></div><button class="full" onclick="register()">ثبت عضویت</button></div><p class="notice">با عضویت، شماره موبایل شما برای ثبت و مشاهده امتیازهای باشگاه استفاده می‌شود.</p></div>
-<div class="card" id="rewardsCard"><h2>جوایز و تخفیف‌ها</h2><p class="notice">به‌زودی فهرست هدیه‌ها و تخفیف‌های ویژه اعضای باشگاه دلین در این بخش قرار می‌گیرد.</p></div>
-<div class="card" id="rulesCard"><h2>قوانین باشگاه مشتریان</h2><p class="notice">• برای عضویت، شماره موبایل معتبر ثبت کنید.<br>• به ازای هر ۱۰۰٬۰۰۰ تومان خرید، ۱ امتیاز دریافت می‌کنید.<br>• امتیاز خرید پس از ثبت توسط فروشنده به حساب شما اضافه می‌شود.<br>• برای دریافت کارت فیزیکی، درخواست خود را ثبت کنید تا مدیریت بررسی کند.</p></div>
+<div class="card" id="physicalCard" style="display:none"><h2>درخواست کارت فیزیکی عضویت</h2><label>شماره موبایل عضو</label><input id="cardPhone" inputmode="numeric" placeholder="09xxxxxxxxx" maxlength="11"><button style="width:100%;margin-top:14px" onclick="requestPhysicalCard()">درخواست صدور کارت عضویت</button><p class="notice">درخواست شما برای مدیریت باشگاه دلین ثبت می‌شود. پس از بررسی و تأیید مدیریت، پیامک اطلاع‌رسانی به شماره ثبت‌شده ارسال خواهد شد.</p><div id="cardRequestMessage"></div></div>
+<div class="card" id="pointsCard" style="display:none"><h2>مشاهده امتیازهای من</h2><label>شماره موبایل</label><input id="lookupPhone" inputmode="numeric" placeholder="مثلاً 09123456789" maxlength="11"><button style="width:100%;margin-top:14px" onclick="lookup()">مشاهده امتیاز</button><div id="customerResult"></div></div>
+<div class="card" id="registerCard" style="display:none"><h2>عضویت در باشگاه دلین</h2><div class="grid"><div><label>نام و نام خانوادگی</label><input id="newName" placeholder="نام شما"></div><div><label>شماره موبایل</label><input id="newPhone" inputmode="numeric" maxlength="11" placeholder="09xxxxxxxxx"></div><button class="full" onclick="register()">ثبت عضویت</button></div><p class="notice">با عضویت، شماره موبایل شما برای ثبت و مشاهده امتیازهای باشگاه استفاده می‌شود.</p></div>
+<div class="card" id="rewardsCard" style="display:none"><h2>جوایز و تخفیف‌ها</h2><p class="notice">به‌زودی فهرست هدیه‌ها و تخفیف‌های ویژه اعضای باشگاه دلین در این بخش قرار می‌گیرد.</p></div>
+<div class="card" id="rulesCard" style="display:none"><h2>قوانین باشگاه مشتریان</h2><p class="notice">برای عضویت، شماره موبایل معتبر ثبت کنید. به ازای هر ۱۰۰٬۰۰۰ تومان خرید، ۱ امتیاز دریافت می‌کنید. امتیاز خرید پس از ثبت توسط فروشنده به حساب شما اضافه می‌شود. برای دریافت کارت فیزیکی، درخواست خود را ثبت کنید تا مدیریت بررسی کند.</p></div>
+<div class="card" id="festivalCard" style="display:none"><h2>جشنواره دلین</h2><p class="notice">اطلاعیه جشنواره‌ها، پیشنهادهای ویژه و تخفیف‌های مجموعه آرایشی دلین در این بخش قرار می‌گیرد.</p></div>
 </section>
 <section id="seller" class="hidden">
 <div class="card" id="loginBox"><h2>ورود فروشنده</h2><label>رمز ورود</label><input id="pin" type="password" inputmode="numeric" placeholder="رمز فروشنده"><button style="width:100%;margin-top:14px" onclick="login()">ورود به پنل</button><p class="notice">رمز اولیه پنل: 1234 — پس از ورود آن را تغییر دهید.</p></div>
@@ -51,7 +53,7 @@ footer{text-align:center;color:#a18d96;font-size:11px;padding:22px}
 const KEY='delinClubMembersV1';let members=JSON.parse(localStorage.getItem(KEY)||'{}');const REQUEST_KEY='delinCardRequestsV1';let cardRequests=JSON.parse(localStorage.getItem(REQUEST_KEY)||'[]');let pin=localStorage.getItem('delinSellerPin')||'1234';let logged=false;
 function save(){localStorage.setItem(KEY,JSON.stringify(members))}
 function saveCardRequests(){localStorage.setItem(REQUEST_KEY,JSON.stringify(cardRequests))}
-function goTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})}
+function goTo(id){document.querySelectorAll('#customer > .card').forEach(el=>el.style.display='none');const target=document.getElementById(id);if(target)target.style.display='block';let back=document.getElementById('backToMenu');if(!back){back=document.createElement('button');back.id='backToMenu';back.className='secondary';back.style.width='100%';back.style.margin='0 0 12px';back.textContent='بازگشت به گزینه‌ها';back.onclick=()=>goTo('menuCard');document.getElementById('customer').prepend(back)}back.style.display=id==='menuCard'?'none':'block';target?.scrollIntoView({behavior:'smooth',block:'start'})}
 function show(which){document.getElementById('customer').classList.toggle('hidden',which!=='customer');document.getElementById('seller').classList.toggle('hidden',which!=='seller');document.getElementById('customerTab').className=which==='customer'?'':'secondary';document.getElementById('sellerTab').className=which==='seller'?'':'secondary'}
 function phoneOk(p){return /^09\d{9}$/.test(p)}
 function register(){let n=document.getElementById('newName').value.trim(),p=document.getElementById('newPhone').value.trim();if(!n||!phoneOk(p))return alert('نام و شماره موبایل معتبر را وارد کنید.');if(members[p])return alert('این شماره قبلاً عضو شده است.');members[p]={name:n,points:0,history:[],cardNo:'DL-'+Date.now().toString().slice(-8),cardIssued:new Date().toLocaleDateString('fa-IR')};save();alert('عضویت با موفقیت ثبت شد.');document.getElementById('newName').value='';document.getElementById('newPhone').value=''}
